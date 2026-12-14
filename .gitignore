@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+references/
+tools/photos/
+tools/raw/
+tools/fonts/

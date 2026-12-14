@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>metro guesser</title>
+<meta name="description" content="Draw an Indian metro line from memory.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<section id="home">
+  <h1>metro guesser</h1>
+  <p>pick a city, then draw its metro lines from memory</p>
+  <div id="stamps"></div>
+</section>
+<section id="game" hidden>
+  <div id="collage" aria-hidden="true"></div>
+  <main id="panel">
+    <header><button id="back" aria-label="Back to the stamps">←</button><h2 id="ask"></h2><span id="left"></span></header>
+    <p id="hint"></p>
+    <div id="mapbox"><svg id="map" role="img"></svg></div>
+    <div id="tools"><button id="undo">undo</button><button id="clear">clear</button><button id="done" class="go">done</button></div>
+    <div id="result" hidden aria-live="polite">
+      <div id="score"><b></b><span>/100</span></div>
+      <div id="facts"><p id="joke"></p><p id="off"></p><p id="key"><i class="you"></i>your line <i class="real"></i><span></span></p></div>
+      <button id="next" class="go">next line</button>
+    </div>
+    <footer><a href="credits.html">photo credits</a> · map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></footer>
+  </main>
+</section>
+<script src="js/cities.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

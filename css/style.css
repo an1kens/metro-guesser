@@ -1,0 +1,126 @@
+@font-face{font-family:"Anton";src:url(../fonts/anton.woff);font-display:swap}
+@font-face{font-family:"Rozha One";src:url(../fonts/rozha.woff);font-display:swap}
+@font-face{font-family:"Baloo 2";src:url(../fonts/baloo2.woff);font-weight:400 800;font-display:swap}
+:root{--paper:#fff6e0;--ink:#4a0f12;--main:#d3232a;--pop:#f0742a}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{font:500 17px/1.35 "Baloo 2",sans-serif;color:var(--ink);background:var(--paper)}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+@font-face{font-family:"Noto Serif Kannada";src:url(../fonts/kannada.woff);font-weight:900;font-display:swap}
+@font-face{font-family:"Noto Serif Telugu";src:url(../fonts/telugu.woff);font-weight:900;font-display:swap}
+
+/* the stamps */
+#home{min-height:100svh;padding:5vh 24px 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+h1{font:400 clamp(44px,8vw,92px)/1 Anton,sans-serif;text-transform:uppercase}
+#home p{margin:10px 0 34px}
+#stamps{display:grid;grid-template-columns:repeat(4,minmax(0,250px));gap:26px;width:100%;justify-content:center}
+.stamp{background:none;border:0;padding:0;display:block;filter:drop-shadow(0 5px 8px #4a0f1238);transition:transform .2s}
+.stamp svg{display:block;width:100%;height:auto}
+.stamp:enabled:hover{transform:translateY(-8px) rotate(-1.5deg)}
+.stamp:disabled{cursor:default;filter:none;color:#8b867b}
+
+/* each city's colours */
+#game{--main:#d3232a;--back:#d3232a;--pop:#f0742a;--dots:#8f1218}
+#game.bengaluru{--ink:#143c2c;--main:#c9346a;--back:#f08fae;--pop:#2f8a57;--dots:#d5527f;--paper:#fff6e4}
+#game.mumbai{--ink:#12294f;--main:#2262b3;--back:#7cc3dc;--pop:#3fa796;--dots:#4a9cc0;--paper:#fff6e4}
+#game.hyderabad{--ink:#3d2815;--main:#a94d24;--back:#d8ab58;--pop:#c4652f;--dots:#b58a3c;--paper:#f9efd6}
+.hyderabad .cut{filter:sepia(.28) saturate(.86) drop-shadow(0 4px 5px #2b060880)}
+
+/* the game */
+#game{position:relative;height:100svh;min-height:600px;overflow:hidden;color:var(--ink);background:var(--back);display:flex;align-items:center;justify-content:center;--w:min(100vw - 24px,(100svh - 212px)*var(--ar),680px);--pw:max(var(--w) + 36px,min(100vw - 24px,480px));--side:calc((100vw - var(--pw))/2)}
+#panel{position:relative;z-index:2;width:var(--pw);padding:12px 18px 8px;background:var(--paper);border:3px solid var(--ink);border-radius:6px;box-shadow:0 0 0 7px var(--pop),0 0 0 10px var(--ink)}
+header{display:flex;align-items:center;gap:10px;min-height:46px}
+h2{flex:1;text-align:center;font:400 clamp(25px,3.4vw,36px)/1.1 Anton,sans-serif;text-transform:uppercase}
+h2 em{font-style:normal;padding:0 .2em;border-radius:4px;color:#fff;background:var(--line)}
+h2 em.pale{color:var(--ink)}
+#back{width:44px;height:44px;border:0;background:none;font-size:25px}
+#left{width:44px;text-align:right;font-size:15px}
+#hint{min-height:23px;text-align:center;font-size:15px;line-height:23px}
+#mapbox{width:var(--w);margin:4px auto 0;border:2px solid var(--ink);border-radius:3px;overflow:hidden;aspect-ratio:var(--ar)}
+#map{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
+#map.over{cursor:default;touch-action:auto}
+#map text{font-family:"Baloo 2",sans-serif;font-weight:600;text-anchor:middle;paint-order:stroke;stroke:#fffdf4;stroke-width:5px;stroke-linejoin:round;pointer-events:none}
+.mine{fill:none;stroke:#1d1a1a;stroke-linecap:round;stroke-linejoin:round}
+.real{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.grow{stroke-dasharray:1;animation:grow 1.3s ease-out both}
+@keyframes grow{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+#tools,#result{height:76px;display:flex;align-items:center;justify-content:center;gap:10px}
+#tools button,.go{min-height:46px;padding:2px 24px;border:3px solid var(--ink);border-radius:6px;background:#fff;font-weight:700;font-size:18px}
+#tools .go,.go{background:var(--main);color:#fff}
+#tools button:disabled{opacity:.4;cursor:default}
+#result{justify-content:space-between;gap:14px}
+#score{font-family:Anton,sans-serif;white-space:nowrap}
+#score b{font-weight:400;font-size:54px;line-height:1}
+#facts{flex:1;font-size:14px;line-height:1.35;min-width:0}
+#joke{display:inline-block;background:#dcd8ce;color:#6a665d;border-radius:3px;padding:0 8px}
+#joke{font-weight:700}
+#off{white-space:nowrap}
+.link{opacity:.5;animation:link .35s both}
+@keyframes link{from{opacity:0}}
+#key i{display:inline-block;width:20px;height:5px;border-radius:3px;vertical-align:middle;margin-right:5px;background:#1d1a1a}
+#key .real{background:var(--line);margin-left:10px}
+footer{text-align:center;font-size:12px;line-height:18px}
+footer a{color:inherit}
+
+/* the collage: every size is a share of the space beside the map */
+#collage{position:absolute;inset:0;--s:var(--side)}
+#collage::before{content:"";position:absolute;inset:0;background:radial-gradient(var(--dots) 22%,transparent 24%) 0 0/9px 9px;opacity:.32}
+#collage>*{position:absolute;display:block}
+#collage svg{width:100%;height:auto;display:block}
+.cut{filter:drop-shadow(0 4px 5px #2b060880)}
+.cut-line{filter:drop-shadow(3px 0 0 #fff6e0) drop-shadow(-3px 0 0 #fff6e0) drop-shadow(0 -3px 0 #fff6e0) drop-shadow(0 4px 5px #2b060880)}
+.strip{left:0;right:0;height:46px;background:url(../art/delhi/border.svg) 50% 0/86px 46px repeat-x}
+.mumbai .strip{background-image:url(../art/mumbai/border.svg)}
+.hyderabad .strip{background-image:url(../art/hyderabad/border.svg)}
+.bengaluru .strip{background-image:url(../art/bengaluru/border.svg)}
+.strip.t{top:0;transform:scaleY(-1)}.strip.b{bottom:0}
+#collage .wa{width:calc(var(--s)*1.15);left:calc(var(--s)*-.42);top:9vh}
+#collage .wb{width:calc(var(--s)*1.1);right:calc(var(--s)*-.4);top:15vh}
+#collage .wc{width:calc(var(--s)*.8);left:calc(var(--s)*.4);top:43vh}
+#collage .wd{width:calc(var(--s)*.75);right:calc(var(--s)*.42);top:1vh}
+#collage .food-l{width:calc(var(--s)*.86);left:calc(var(--s)*.08);top:15vh;transform:rotate(-8deg)}
+#collage .food-r{width:calc(var(--s)*.76);right:calc(var(--s)*.1);top:13vh;transform:rotate(7deg)}
+#collage .shop{width:min(calc(var(--s)*.94),50vh);left:calc(var(--s)*.02);bottom:40px}
+#collage .street{width:calc(var(--s)*1.18);right:calc(var(--s)*-.14);bottom:40px}
+#collage .ride{width:min(calc(var(--s)*.62),38vh);right:calc(var(--s)*.34);bottom:22px}
+
+.mumbai #collage .ride{width:min(calc(var(--s)*.62),40vh);right:calc(var(--s)*.4);bottom:26px}
+.hyderabad #collage .street{right:calc(var(--s)*-.05);width:calc(var(--s)*1.1)}
+.hyderabad #collage .ride{width:min(calc(var(--s)*.5),34vh);right:calc(var(--s)*.5);bottom:20px}
+.bengaluru #collage .ride{width:min(calc(var(--s)*.5),34vh);right:calc(var(--s)*.46)}
+
+@media (max-width:860px){
+  #stamps{grid-template-columns:repeat(2,minmax(0,220px));gap:18px}
+  #home{justify-content:flex-start}
+}
+@media (max-aspect-ratio:1/1){
+  #game{--w:min(100vw - 46px,(100svh - 370px)*var(--ar));align-items:flex-start;padding-top:104px;--s:100vw}
+  #panel{padding:8px 10px 4px;width:max(calc(var(--w) + 26px),min(100vw - 20px,480px))}
+  #mapbox{width:var(--w);margin-inline:auto}
+  h2{font-size:clamp(21px,6.6vw,30px);white-space:nowrap}#back,#left{width:34px}
+  #collage{--s:min(100vw,62svh)}
+  .strip{height:26px;background-size:49px 26px}
+  #collage .wa{width:calc(var(--s)*.5);left:calc(var(--s)*-.2);top:8px}
+  #collage .wb{width:calc(var(--s)*.5);right:calc(var(--s)*-.2);top:4px}
+  #collage .wc{width:calc(var(--s)*.6);left:34vw;top:auto;bottom:-30px}
+  #collage .wd{width:calc(var(--s)*.3);right:36vw;top:-30px}
+  #collage .food-l{width:calc(var(--s)*.36);left:3vw;top:14px}
+  #collage .food-r{width:calc(var(--s)*.27);right:5vw;top:8px}
+  #collage .shop{width:calc(var(--s)*.4);left:1vw;bottom:20px}
+  #collage .street{width:calc(var(--s)*.56);right:-3vw;bottom:20px}
+  #collage .ride{width:calc(var(--s)*.28);right:34vw;bottom:8px}
+  .hyderabad #collage .street{width:calc(var(--s)*.58);right:-1vw}
+  .hyderabad #collage .ride{width:calc(var(--s)*.26);right:40vw;bottom:10px}
+  .mumbai #collage .ride{width:calc(var(--s)*.32);right:30vw;bottom:10px}
+  .bengaluru #collage .ride{width:calc(var(--s)*.27);right:36vw}
+  #tools{gap:8px}#tools button{padding:2px 15px;font-size:17px}
+  #hint{height:36px;line-height:18px;font-size:13.5px;display:flex;align-items:center;justify-content:center}
+  #key{white-space:nowrap}#key i{width:14px;margin-right:4px}#key .real{margin-left:6px}
+  #result{gap:8px}#score{display:grid;justify-items:center;font-size:13px;line-height:1.1}#score b{font-size:38px}#result .go{white-space:nowrap}#result .go{padding:2px 12px;font-size:16px}#facts{font-size:13px}
+}
+@media (max-aspect-ratio:1/1) and (min-width:600px){
+  #game{--w:min(100vw - 90px,(100svh - 590px)*var(--ar));padding-top:215px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
